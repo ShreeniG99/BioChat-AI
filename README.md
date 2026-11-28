@@ -153,7 +153,7 @@ Estimated energy usage: ~0.5 kWh
 
 Estimated carbon footprint: < 0.1 kg CO₂eq
 
-LoRA fine-tuning reduced trainable parameters by 99.47%, significantly lowering computational and environmental costs.
+LoRA fine-tuning trains only 786,432 of 347,549,696 parameters (0.23%), a 99.77% reduction in trainable parameters, which keeps training cheap enough to run on a CPU.
 
 ## Citation
 
