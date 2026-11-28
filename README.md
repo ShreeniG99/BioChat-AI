@@ -122,8 +122,13 @@ python Backend/main.py
 
 ```
 ---
-## Evaluation and Performance
-<img width="1600" height="949" alt="image" src="https://github.com/user-attachments/assets/ef39181d-4ab0-48cb-a302-a7898f961da3" />
+## Evaluation
+`Backend/evaluation/pubmedqa_eval.py` evaluates base and LoRA-fine-tuned BioGPT, with and without the source abstract, on 200 held-out PubMedQA questions (rows 50-249; rows 0-49 were used for fine-tuning). It reports accuracy and macro-F1 with bootstrap 95% confidence intervals and a majority-class baseline.
+
+```bash
+pip install torch transformers peft datasets sacremoses
+python Backend/evaluation/pubmedqa_eval.py
+```
 ---
 
 ## Compute Infrastructure
