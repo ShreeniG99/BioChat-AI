@@ -122,8 +122,13 @@ python Backend/main.py
 
 ```
 ---
-## Evaluation and Performance
-<img width="1600" height="949" alt="image" src="https://github.com/user-attachments/assets/ef39181d-4ab0-48cb-a302-a7898f961da3" />
+## Evaluation
+`Backend/evaluation/pubmedqa_eval.py` evaluates base and LoRA-fine-tuned BioGPT, with and without the source abstract, on 200 held-out PubMedQA questions (rows 50-249; rows 0-49 were used for fine-tuning). It reports accuracy and macro-F1 with bootstrap 95% confidence intervals and a majority-class baseline.
+
+```bash
+pip install torch transformers peft datasets sacremoses
+python Backend/evaluation/pubmedqa_eval.py
+```
 ---
 
 ## Compute Infrastructure
@@ -153,7 +158,7 @@ Estimated energy usage: ~0.5 kWh
 
 Estimated carbon footprint: < 0.1 kg CO₂eq
 
-LoRA fine-tuning reduced trainable parameters by 99.47%, significantly lowering computational and environmental costs.
+LoRA fine-tuning trains only 786,432 of 347,549,696 parameters (0.23%), a 99.77% reduction in trainable parameters, which keeps training cheap enough to run on a CPU.
 
 ## Citation
 
